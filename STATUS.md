@@ -1,12 +1,23 @@
 # STATUS.md — DAMA Digital
 
-**Last updated:** 2026-10-21
+**Last updated:** 2026-10-22
 
 ---
 
 ## Active Focus
 
-Admin novo (`/painel`) e site público (Home + Tech/Sports/Studio) no Design System v2 — tudo em produção. Próximos: catálogo de preços, teste real do formulário.
+Tudo no Design System v2 e em produção: `/painel`, site público, portal do cliente e proposta pública. Próximos: catálogo de preços, teste real do formulário, conferências no celular.
+
+---
+
+## Last Session Summary (22/10/2026) — PRs #11–#20
+
+- **E-mails do formulário** no estilo do DS (#11)
+- **`/labs` no DS**, `/admin` antigo e site antigo apagados, preços do `/designsystem` como "valor de exemplo" (#12); links para o `/labs` no rodapé e na `/tech` (#13)
+- **Pessoas → Clientes** (há clientes que são empresas) + **página por cliente** `/painel/clientes/[id]`: recebido, a receber, em atraso, orçamentos aprovados, por divisão, financeiro com filtros, orçamentos com valor, aulas, histórico na agenda, conteúdo e portal (#15). `/painel/pessoas` redireciona
+- **Portal do cliente no DS** via RPC nova `portal_painel` (já filtra pelos interruptores da ficha no banco) (#16). Por decisão do Daniel, o cliente **não vê o total que já pagou** — só a pagar, em atraso e cada cobrança com status (#19)
+- **Proposta pública no DS** (#18): tema claro, acento da divisão, aprovação com confirmação, pacotes, "Baixar PDF" pela impressão, datas sem erro de fuso
+- **Correções**: contorno de foco cortado — causa raiz era `.ds :focus-visible` fora de `@layer` (#14, #17); diagrama da Home invisível no iPhone — `whileInView` em filhos de SVG trocado por `useInView` no wrapper (#20)
 
 ---
 
@@ -62,6 +73,8 @@ Commits em `main`: `ec3af0a` (design system do site) + `ec38115` (design system 
 - **Catálogo de preços** do `/painel` vazio — o `/designsystem` mostra os cards de serviço como "valor de exemplo"
 - **Orçamentos com pacotes:** o gerador v2 não monta pacotes (trazer se voltar a usar)
 - Vídeos reais (`tech-placeholder.mp4`, `studio-placeholder.mp4` não são mais usados nas páginas novas)
+- **Conferir no iPhone:** diagrama da Home (PR #20), portal e proposta; PDF da proposta em A4
+- **Decisão do Daniel:** esconder "Aprovar" na proposta quando a validade passou (hoje continua aparecendo se o status for enviado/visualizado)
 
 ---
 

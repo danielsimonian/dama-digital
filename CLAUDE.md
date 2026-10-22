@@ -27,15 +27,16 @@ The app is deployed on Vercel. Backend is 100% serverless: Supabase (PostgreSQL 
 
 **Branch ativa:** `main` (produção) — domínio oficial: https://www.damadigitalcriativa.com.br
 
-**Atualizado em 21/10/2026** (detalhes em `STATUS.md`):
-- **Admin novo `/painel`** no ar (PRs #1–#8): Início, Clientes (lista + página por cliente), Agenda, Financeiro, Orçamentos (gerador v2), Catálogo, ⌘K. o `/admin` antigo foi apagado — os endereços antigos redirecionam para o painel (`next.config.ts`)
+**Atualizado em 22/10/2026** (detalhes em `STATUS.md`):
+- **Admin novo `/painel`** no ar (PRs #1–#8, #15): Início, Clientes (lista + página por cliente), Agenda, Financeiro, Orçamentos (gerador v2), Catálogo, ⌘K. o `/admin` antigo foi apagado — os endereços antigos redirecionam para o painel (`next.config.ts`)
 - **Segurança** (PRs #2, #7): RLS só para `public.equipe`; portal e orçamento público via funções SECURITY DEFINER; senha do portal com hash bcrypt
 - **Site público no Design System v2** (PRs #9, #10): Home, `/tech`, `/sports`, `/sports/[slug]`, `/studio`, `/studio/artistas`. `/labs` (índice) também; Poker Pay e Fidelidade mantêm a interface própria
+- **Lado do cliente no DS v2** (PRs #16, #18, #19): portal `/cliente/[slug]` (RPC `portal_painel`; o cliente não vê o total já pago) e proposta pública `/orcamento/[slug]` (tema claro, PDF pela impressão)
 - **Design System v2** em `/designsystem` e `/designsystem/admin` (catálogo; `noindex`). Linguagem "manual de campo": base monocromática, hairlines, cantos marcados, anotações em Geist Mono, acento só por divisão
-- Tokens escopados em `.ds` (`styles/dama-ds.css`); tema via `data-theme`, acento via `data-divisao`
+- Tokens escopados em `.ds` (`styles/dama-ds.css`); tema via `data-theme`, acento via `data-divisao` (num elemento **dentro** do `.ds`). Estilos globais do DS ficam em `@layer base` para os utilitários vencerem
 - Prompt de origem em `Design System/PROMPT DAMA.md` (pasta fora do git)
 
-**Fluxo de trabalho:** uma branch por entrega → PR para `main` → Daniel revisa no preview da Vercel e faz o merge. Push/PR só com o ok dele. O link do preview vem do comentário do bot da Vercel na PR (nomes longos são truncados — não montar a URL na mão).
+**Fluxo de trabalho:** uma branch por entrega → PR para `main` → Daniel revisa no preview da Vercel e faz o merge. Push/PR só com o ok dele. O link do preview vem do comentário do bot da Vercel na PR (nomes longos são truncados — não montar a URL na mão). Depois do merge, nunca empurrar mais commits na branch da PR: abrir branch nova a partir do `main`.
 
 ---
 
