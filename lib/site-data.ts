@@ -283,8 +283,8 @@ export const techServices = [
 ];
 
 export const techApps = [
-  { name: 'MyPokerClub', tag: 'poker · clubes · ranking', desc: 'O clube de poker no celular: cash game e torneios com fichas, rebuys e premiação ao vivo, acerto de contas com Pix e ranking do grupo.', icon: '/apps/mypokerclub.png', platforms: 'iOS · Android · Web' },
-  { name: 'MyBabyMonitor', tag: 'babá eletrônica · áudio e vídeo', desc: 'Dois celulares viram babá eletrônica: um fica no quarto e transmite, o outro fica com os pais. Áudio e vídeo direto pelo Wi-Fi, com alerta de choro.', icon: '/apps/mybabymonitor.png', platforms: 'iOS · Android · Web' },
+  { slug: 'mypokerclub', name: 'MyPokerClub', tag: 'poker · clubes · ranking', desc: 'O clube de poker no celular: cash game e torneios com fichas, rebuys e premiação ao vivo, acerto de contas com Pix e ranking do grupo.', icon: '/apps/mypokerclub.png', platforms: 'iOS · Android · Web' },
+  { slug: 'mybabymonitor', name: 'MyBabyMonitor', tag: 'babá eletrônica · áudio e vídeo', desc: 'Dois celulares viram babá eletrônica: um fica no quarto e transmite, o outro fica com os pais. Áudio e vídeo direto pelo Wi-Fi, com alerta de choro.', icon: '/apps/mybabymonitor.png', platforms: 'iOS · Android · Web' },
 ];
 
 export const techLabs = [

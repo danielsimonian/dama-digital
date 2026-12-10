@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Check, MapPin, Disc3 } from 'lucide-react';
+import { ArrowUpRight, Check, MapPin, Disc3, Smartphone } from 'lucide-react';
 import type { Divisao } from '@/lib/supabase';
 import { cn, Frame, DivisionBadge, StatusBadge, buttonClass } from './primitives';
 import { LINE_ART, type LineArtKey } from './line-art';
@@ -430,3 +430,39 @@ export function NotFoundBlock() {
   );
 }
 
+
+/* ------------------------------------------------------------------ */
+/* AppCard — app da DAMA Apps, leva à LP em /tech/app/[slug]            */
+/* ------------------------------------------------------------------ */
+
+export type App = { slug: string; name: string; tag: string; desc: string; icon: string; platforms: string };
+
+export function AppCard({ app, index }: { app: App; index: number }) {
+  return (
+    <Link href={`/tech/app/${app.slug}`} className="group">
+      <Frame interactive className="flex h-full flex-col p-6">
+        <div className="flex items-center justify-between">
+          <span className="ds-annot tabular-nums transition-colors group-hover:text-ds-accent">_{String(index + 1).padStart(2, '0')}</span>
+          <StatusBadge status="proximo">Em teste</StatusBadge>
+        </div>
+        <div className="mt-6 flex items-center gap-4">
+          <Image src={app.icon} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[22%]" />
+          <div className="min-w-0">
+            <h3 className="text-2xl font-medium tracking-tight text-ds-fg">{app.name}</h3>
+            <p className="ds-annot mt-1">{app.tag}</p>
+          </div>
+        </div>
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-ds-muted">{app.desc}</p>
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <p className="flex items-center gap-2 font-ds-mono text-xs text-ds-subtle">
+            <Smartphone className="size-4" strokeWidth={1.5} aria-hidden />
+            {app.platforms}
+          </p>
+          <span className="inline-flex items-center gap-1.5 text-sm text-ds-fg transition-colors group-hover:text-ds-accent">
+            Conhecer <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
+          </span>
+        </div>
+      </Frame>
+    </Link>
+  );
+}

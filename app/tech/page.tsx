@@ -1,10 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Compass, Globe, LayoutDashboard, Plug, Smartphone, Workflow } from 'lucide-react';
 import { SitePage, SiteSection, ContactSection } from '@/components/ds/page';
 import { Reveal } from '@/components/ds/reveal';
-import { buttonClass, Eyebrow, Frame, SplitTitle, StatusBadge } from '@/components/ds/primitives';
-import { ProjectCard } from '@/components/ds/cards';
+import { ArrowLink, buttonClass, Eyebrow, Frame, SplitTitle } from '@/components/ds/primitives';
+import { AppCard, ProjectCard } from '@/components/ds/cards';
 import { ProcessNodes } from '@/components/ds/diagram';
 import { process, projects, techApps, techServices } from '@/lib/site-data';
 
@@ -94,27 +93,16 @@ export default function DamaTechPage() {
       </SiteSection>
 
       {/* ── Apps ── */}
-      <SiteSection index="04" eyebrow="DAMA Apps" top="Apps que a gente está construindo" bottom="nossos produtos, do zero à loja">
+      <SiteSection
+        index="04"
+        eyebrow="DAMA Apps"
+        top="Apps que a gente está construindo"
+        bottom="nossos produtos, do zero à loja"
+        aside={<ArrowLink href="/tech/app">Ver todos os apps</ArrowLink>}
+      >
         <div className="grid gap-2 md:grid-cols-2">
           {techApps.map((a, i) => (
-            <Frame key={a.name} interactive className="group flex h-full flex-col p-6">
-              <div className="flex items-center justify-between">
-                <span className="ds-annot tabular-nums transition-colors group-hover:text-ds-accent">_{String(i + 1).padStart(2, '0')}</span>
-                <StatusBadge status="proximo">Em teste</StatusBadge>
-              </div>
-              <div className="mt-6 flex items-center gap-4">
-                <Image src={a.icon} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[22%]" />
-                <div className="min-w-0">
-                  <h3 className="text-2xl font-medium tracking-tight text-ds-fg">{a.name}</h3>
-                  <p className="ds-annot mt-1">{a.tag}</p>
-                </div>
-              </div>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-ds-muted">{a.desc}</p>
-              <p className="mt-6 flex items-center gap-2 font-ds-mono text-xs text-ds-subtle">
-                <Smartphone className="size-4" strokeWidth={1.5} aria-hidden />
-                {a.platforms}
-              </p>
-            </Frame>
+            <AppCard key={a.slug} app={a} index={i} />
           ))}
         </div>
       </SiteSection>

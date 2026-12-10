@@ -1,0 +1,60 @@
+/* LP do MyPokerClub em /tech/app/mypokerclub — tokens do app (poker-pay/mobile/lib/design_system/tokens.dart).
+   Tudo com prefixo mpc- para não vazar para o resto do site. */
+@theme {
+  --color-mpc-noite: #1c0506;
+  --color-mpc-noite-850: #28090a;
+  --color-mpc-noite-800: #360d0f;
+  --color-mpc-linha: #4d1719;
+  --color-mpc-linha-forte: #6e2c2c;
+  --color-mpc-carmim: #b3221f;
+  --color-mpc-carmim-escuro: #8e1714;
+  --color-mpc-marfim: #f3eadb;
+  --color-mpc-marfim-2: #d8c4b0;
+  --color-mpc-marfim-3: #b79c88;
+  --color-mpc-tinta: #2a0a0b;
+  --color-mpc-ouro: #d9b574;
+  --color-mpc-salvia: #9fd8b0;
+  --color-mpc-ambar: #f0c36a;
+}
+
+/* inline: as fontes (next/font) só existem dentro de .mpc, não na raiz */
+@theme inline {
+  --font-mpc-sans: var(--font-mpc-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mpc-serif: var(--font-mpc-instrument), Georgia, "Times New Roman", serif;
+  --font-mpc-mono: var(--font-mpc-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  .mpc { color-scheme: dark; }
+  .mpc :is(h1, h2, h3) { font-family: inherit; letter-spacing: normal; line-height: inherit; }
+  .mpc ::selection { background: var(--color-mpc-carmim); color: var(--color-mpc-marfim); }
+  .mpc :focus-visible { outline: 2px solid var(--color-mpc-ouro); outline-offset: 3px; border-radius: 6px; }
+  .mpc [id] { scroll-margin-top: 4rem; }
+}
+
+@layer components {
+  /* brilho vermelho do estúdio, igual ao fundo do app */
+  .mpc-brilho {
+    background:
+      radial-gradient(60rem 40rem at 15% 0%, rgb(179 34 31 / 0.38), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 30%, rgb(142 23 20 / 0.22), transparent 65%),
+      var(--color-mpc-noite);
+  }
+  .mpc-botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mpc-botao:active { transform: scale(0.97); }
+  .mpc-botao-leite { background: var(--color-mpc-marfim); color: var(--color-mpc-tinta); }
+  .mpc-botao-vidro { border: 1px solid var(--color-mpc-linha-forte); color: var(--color-mpc-marfim); background: rgb(243 234 219 / 0.04); }
+  @media (hover: hover) and (pointer: fine) {
+    .mpc-botao-leite:hover { background: #fffaf2; }
+    .mpc-botao-vidro:hover { background: rgb(243 234 219 / 0.09); }
+  }
+  .mpc-rotulo {
+    font-family: var(--font-mpc-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-mpc-ouro);
+  }
+}
