@@ -1,12 +1,37 @@
 # STATUS.md — DAMA Digital
 
-**Last updated:** 2026-10-21
+**Last updated:** 2026-12-10
 
 ---
 
 ## Active Focus
 
-Admin novo (`/painel`) e site público (Home + Tech/Sports/Studio) no Design System v2 — tudo em produção. Próximos: catálogo de preços, teste real do formulário.
+Tudo no Design System v2 e em produção: `/painel`, site público, portal do cliente e proposta pública. Próximos: catálogo de preços, teste real do formulário, conferências no celular.
+
+---
+
+## Last Session Summary (10/12/2026) — PR #21
+
+- **DAMA Apps** no `/tech`: a seção 04 deixou de ser "DAMA Labs" e mostra os apps próprios — MyPokerClub e MyBabyMonitor (ícone, descrição, "Em teste", plataformas). Dados em `techApps` (`lib/site-data.ts`), cartão `AppCard` em `components/ds/cards.tsx`, ícones em `public/apps/`
+- **`/tech/app`**: índice dos apps no DS v2
+- **`/tech/app/mypokerclub`** (+ `/privacidade` e `/termos`): LP trazida de `poker-pay/site` (branch `site/lp`), só pt (textos es/en ficam no código). Visual próprio do app; tokens `mpc-*` em `styles/mypokerclub.css` e tudo dentro de `.mpc`
+- **`/tech/app/mybabymonitor`**: LP trazida de `baby-monitor/landing` (branch `landing-page`), HTML original em `conteudo.ts` + CSS escopado em `.mbm`
+- As LPs são **cópias**: mudança na LP do app não chega aqui sozinha. Botões "Abrir o app" apontam para as versões de teste na Vercel
+- `/labs` e a coluna "Labs" do rodapé continuam como estavam
+- Lições: Turbopack não pegou um `@import` novo no `globals.css` nem reiniciando — só apagando `.next`; fonte do `next/font` aplicada num elemento (não no `<html>`) precisa de `@theme inline`, senão a variável resolve vazia na raiz
+
+**Pendências desta parte:** trocar os links "Abrir o app" quando houver domínio/loja; `contato@mypokerclub.app` citado na privacidade ainda não existe; decidir se o Labs sai do site.
+
+---
+
+## Session Summary (22/10/2026) — PRs #11–#20
+
+- **E-mails do formulário** no estilo do DS (#11)
+- **`/labs` no DS**, `/admin` antigo e site antigo apagados, preços do `/designsystem` como "valor de exemplo" (#12); links para o `/labs` no rodapé e na `/tech` (#13)
+- **Pessoas → Clientes** (há clientes que são empresas) + **página por cliente** `/painel/clientes/[id]`: recebido, a receber, em atraso, orçamentos aprovados, por divisão, financeiro com filtros, orçamentos com valor, aulas, histórico na agenda, conteúdo e portal (#15). `/painel/pessoas` redireciona
+- **Portal do cliente no DS** via RPC nova `portal_painel` (já filtra pelos interruptores da ficha no banco) (#16). Por decisão do Daniel, o cliente **não vê o total que já pagou** — só a pagar, em atraso e cada cobrança com status (#19)
+- **Proposta pública no DS** (#18): tema claro, acento da divisão, aprovação com confirmação, pacotes, "Baixar PDF" pela impressão, datas sem erro de fuso
+- **Correções**: contorno de foco cortado — causa raiz era `.ds :focus-visible` fora de `@layer` (#14, #17); diagrama da Home invisível no iPhone — `whileInView` em filhos de SVG trocado por `useInView` no wrapper (#20)
 
 ---
 
@@ -62,6 +87,8 @@ Commits em `main`: `ec3af0a` (design system do site) + `ec38115` (design system 
 - **Catálogo de preços** do `/painel` vazio — o `/designsystem` mostra os cards de serviço como "valor de exemplo"
 - **Orçamentos com pacotes:** o gerador v2 não monta pacotes (trazer se voltar a usar)
 - Vídeos reais (`tech-placeholder.mp4`, `studio-placeholder.mp4` não são mais usados nas páginas novas)
+- **Conferir no iPhone:** diagrama da Home (PR #20), portal e proposta; PDF da proposta em A4
+- **Decisão do Daniel:** esconder "Aprovar" na proposta quando a validade passou (hoje continua aparecendo se o status for enviado/visualizado)
 
 ---
 
