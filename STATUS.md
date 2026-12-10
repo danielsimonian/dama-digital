@@ -1,6 +1,6 @@
 # STATUS.md — DAMA Digital
 
-**Last updated:** 2026-10-22
+**Last updated:** 2026-12-10
 
 ---
 
@@ -10,7 +10,21 @@ Tudo no Design System v2 e em produção: `/painel`, site público, portal do cl
 
 ---
 
-## Last Session Summary (22/10/2026) — PRs #11–#20
+## Last Session Summary (10/12/2026) — PR #21
+
+- **DAMA Apps** no `/tech`: a seção 04 deixou de ser "DAMA Labs" e mostra os apps próprios — MyPokerClub e MyBabyMonitor (ícone, descrição, "Em teste", plataformas). Dados em `techApps` (`lib/site-data.ts`), cartão `AppCard` em `components/ds/cards.tsx`, ícones em `public/apps/`
+- **`/tech/app`**: índice dos apps no DS v2
+- **`/tech/app/mypokerclub`** (+ `/privacidade` e `/termos`): LP trazida de `poker-pay/site` (branch `site/lp`), só pt (textos es/en ficam no código). Visual próprio do app; tokens `mpc-*` em `styles/mypokerclub.css` e tudo dentro de `.mpc`
+- **`/tech/app/mybabymonitor`**: LP trazida de `baby-monitor/landing` (branch `landing-page`), HTML original em `conteudo.ts` + CSS escopado em `.mbm`
+- As LPs são **cópias**: mudança na LP do app não chega aqui sozinha. Botões "Abrir o app" apontam para as versões de teste na Vercel
+- `/labs` e a coluna "Labs" do rodapé continuam como estavam
+- Lições: Turbopack não pegou um `@import` novo no `globals.css` nem reiniciando — só apagando `.next`; fonte do `next/font` aplicada num elemento (não no `<html>`) precisa de `@theme inline`, senão a variável resolve vazia na raiz
+
+**Pendências desta parte:** trocar os links "Abrir o app" quando houver domínio/loja; `contato@mypokerclub.app` citado na privacidade ainda não existe; decidir se o Labs sai do site.
+
+---
+
+## Session Summary (22/10/2026) — PRs #11–#20
 
 - **E-mails do formulário** no estilo do DS (#11)
 - **`/labs` no DS**, `/admin` antigo e site antigo apagados, preços do `/designsystem` como "valor de exemplo" (#12); links para o `/labs` no rodapé e na `/tech` (#13)
