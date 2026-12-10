@@ -282,6 +282,11 @@ export const techServices = [
   { name: 'Consultoria', desc: 'Revisão de arquitetura, stack e estratégia de produto.' },
 ];
 
+export const techApps = [
+  { slug: 'mypokerclub', name: 'MyPokerClub', tag: 'poker · clubes · ranking', desc: 'O clube de poker no celular: cash game e torneios com fichas, rebuys e premiação ao vivo, acerto de contas com Pix e ranking do grupo.', icon: '/apps/mypokerclub.png', platforms: 'iOS · Android · Web' },
+  { slug: 'mybabymonitor', name: 'MyBabyMonitor', tag: 'babá eletrônica · áudio e vídeo', desc: 'Dois celulares viram babá eletrônica: um fica no quarto e transmite, o outro fica com os pais. Áudio e vídeo direto pelo Wi-Fi, com alerta de choro.', icon: '/apps/mybabymonitor.png', platforms: 'iOS · Android · Web' },
+];
+
 export const techLabs = [
   { name: 'Poker Pay', tag: 'cash game · torneios · ranking', desc: 'Gerenciador de cash game e torneios de poker — fichas, entradas, reentradas e pagamentos em tempo real.', href: '/labs/poker-pay' },
   { name: 'Fidelidade Digital', tag: 'fidelidade · QR code · negócios', desc: 'Cartão fidelidade digital para qualquer negócio. Sem papel, sem app — funciona no navegador do cliente.', href: '/labs/fidelidade' },

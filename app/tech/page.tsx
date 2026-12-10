@@ -3,9 +3,9 @@ import { ArrowUpRight, Compass, Globe, LayoutDashboard, Plug, Smartphone, Workfl
 import { SitePage, SiteSection, ContactSection } from '@/components/ds/page';
 import { Reveal } from '@/components/ds/reveal';
 import { ArrowLink, buttonClass, Eyebrow, Frame, SplitTitle } from '@/components/ds/primitives';
-import { ProjectCard } from '@/components/ds/cards';
+import { AppCard, ProjectCard } from '@/components/ds/cards';
 import { ProcessNodes } from '@/components/ds/diagram';
-import { process, projects, techLabs, techServices } from '@/lib/site-data';
+import { process, projects, techApps, techServices } from '@/lib/site-data';
 
 const ICONES = [Globe, LayoutDashboard, Smartphone, Workflow, Plug, Compass];
 
@@ -92,26 +92,17 @@ export default function DamaTechPage() {
         <ProcessNodes steps={process} divisao="tech" />
       </SiteSection>
 
-      {/* ── Labs ── */}
+      {/* ── Apps ── */}
       <SiteSection
         index="04"
-        eyebrow="DAMA Labs"
-        top="Ideias que a gente põe pra rodar"
-        bottom="produtos internos, abertos para testar"
-        aside={<ArrowLink href="/labs">Ver todos os Labs</ArrowLink>}
+        eyebrow="DAMA Apps"
+        top="Apps que a gente está construindo"
+        bottom="nossos produtos, do zero à loja"
+        aside={<ArrowLink href="/tech/app">Ver todos os apps</ArrowLink>}
       >
         <div className="grid gap-2 md:grid-cols-2">
-          {techLabs.map((l, i) => (
-            <Link key={l.href} href={l.href} className="group">
-              <Frame interactive className="flex h-full flex-col p-6">
-                <span className="ds-annot tabular-nums transition-colors group-hover:text-ds-accent">_{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 text-2xl font-medium tracking-tight text-ds-fg">{l.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ds-muted">{l.desc}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm text-ds-fg transition-colors group-hover:text-ds-accent">
-                  Abrir <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
-                </span>
-              </Frame>
-            </Link>
+          {techApps.map((a, i) => (
+            <AppCard key={a.slug} app={a} index={i} />
           ))}
         </div>
       </SiteSection>
