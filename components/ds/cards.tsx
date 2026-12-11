@@ -46,6 +46,7 @@ export function CapabilityGrid({ items }: { items: Capability[] }) {
 
 export type Project = {
   name: string;
+  tipo: 'sistema' | 'site';
   tag: string;
   domain: string;
   desc: string;
@@ -311,7 +312,7 @@ export function ServiceCard({ service }: { service: Service }) {
 /* Equipe                                                              */
 /* ------------------------------------------------------------------ */
 
-export type Member = { name: string; role: string; bio: string; photo: string; coord: string };
+export type Member = { name: string; role: string; bio: string; photo: string; coord: string; link?: { label: string; href: string } };
 
 export function TeamCard({ member, index }: { member: Member; index: number }) {
   return (
@@ -324,7 +325,20 @@ export function TeamCard({ member, index }: { member: Member; index: number }) {
         <p className="ds-annot uppercase">{member.role}</p>
         <h3 className="mt-2 text-2xl font-medium tracking-tight">{member.name}</h3>
         <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-ds-muted">{member.bio}</p>
-        <p className="ds-annot mt-auto pt-4">{member.coord}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4">
+          <p className="ds-annot">{member.coord}</p>
+          {member.link && (
+            <a
+              href={member.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ds-annot group inline-flex min-h-6 items-center gap-1 transition-colors hover:text-ds-fg"
+            >
+              {member.link.label}
+              <ArrowUpRight className="size-3.5 transition-colors group-hover:text-ds-accent" strokeWidth={1.5} aria-hidden />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

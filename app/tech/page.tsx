@@ -9,6 +9,11 @@ import { process, projects, techApps, techServices } from '@/lib/site-data';
 
 const ICONES = [Globe, LayoutDashboard, Smartphone, Workflow, Plug, Compass];
 
+const GRUPOS = [
+  { tipo: 'sistema', label: 'Sistemas' },
+  { tipo: 'site', label: 'Sites' },
+] as const;
+
 export default function DamaTechPage() {
   return (
     <SitePage current="/tech" divisao="tech">
@@ -80,10 +85,23 @@ export default function DamaTechPage() {
 
       {/* ── Projetos ── */}
       <SiteSection id="projetos" index="02" eyebrow="Projetos" top="Produtos que a gente construiu" bottom="e que estão no ar hoje">
-        <div className="border-b border-ds-line">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.name} project={p} index={i} />
-          ))}
+        <div className="grid gap-14">
+          {GRUPOS.map((g) => {
+            const lista = projects.filter((p) => p.tipo === g.tipo);
+            return (
+              <div key={g.tipo}>
+                <p className="ds-annot mb-4 flex items-center justify-between uppercase">
+                  <span>{g.label}</span>
+                  <span className="tabular-nums">{String(lista.length).padStart(2, '0')}</span>
+                </p>
+                <div className="border-b border-ds-line">
+                  {lista.map((p, i) => (
+                    <ProjectCard key={p.name} project={p} index={i} />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </SiteSection>
 
