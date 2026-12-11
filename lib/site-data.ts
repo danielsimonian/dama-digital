@@ -59,6 +59,22 @@ export const projects: Project[] = [
     desc: 'Site institucional da Escola Simonian de Música — cursos, professores, agenda e matrícula online.',
     href: 'https://escolasimonian.com.br',
   },
+  {
+    name: 'Instituto Dr. Higor Contel',
+    tag: 'saúde · nutrologia',
+    domain: 'drhigorcontel.com.br',
+    logo: '/images/projects/higor-contel-logo.png',
+    desc: 'Site do instituto de nutrologia e medicina integrativa em Santos — especialidades, planos, pré-agendamento e venda online.',
+    href: 'https://www.drhigorcontel.com.br',
+  },
+  {
+    name: 'danielsimonian.dev',
+    tag: 'portfólio · desenvolvedor',
+    domain: 'danielsimonian.dev',
+    logo: '/images/projects/danielsimonian-dev-logo.svg',
+    desc: 'Portfólio bilíngue de Daniel Simonian — cases, apps e sistemas sob medida para pequenos e médios negócios.',
+    href: 'https://www.danielsimonian.dev',
+  },
 ];
 
 const DATE_SHORT: Record<string, string> = {
