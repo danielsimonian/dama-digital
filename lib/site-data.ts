@@ -21,6 +21,7 @@ export const capabilities: Capability[] = [
 export const projects: Project[] = [
   {
     name: 'Ranking BT',
+    tipo: 'sistema',
     tag: 'plataforma · beach tennis',
     domain: 'rankingbt.com.br',
     logo: '/images/projects/rankingbt-logo.png',
@@ -28,15 +29,8 @@ export const projects: Project[] = [
     href: 'https://www.rankingbt.com.br/',
   },
   {
-    name: 'Clinup',
-    tag: 'saúde · gestão',
-    domain: 'clinup',
-    logo: '/images/projects/clinup-logo.svg',
-    desc: 'Plataforma de gestão para clínicas de saúde — agendamento, prontuário e financeiro integrados.',
-    href: 'https://clinup.damadigitalcriativa.com.br',
-  },
-  {
     name: 'PlayStock',
+    tipo: 'sistema',
     tag: 'saas · varejo · estoque',
     domain: 'playstock.app',
     logo: '/images/projects/playstock-logo.svg',
@@ -44,23 +38,17 @@ export const projects: Project[] = [
     href: 'https://playstock.app',
   },
   {
-    name: 'Maxwell Rodrigues',
-    tag: 'site pessoal · apresentador',
-    domain: 'maxwellrodrigues.com',
-    logo: '/images/projects/maxwell-logo.png',
-    desc: 'Site do apresentador do PORTO 360 (TV Globo) — identidade visual, palestras e contato.',
-    href: 'https://maxwellrodrigues.com',
-  },
-  {
-    name: 'Escola Simonian de Música',
-    tag: 'site institucional · música',
-    domain: 'escolasimonian.com.br',
-    logo: '/images/projects/simonian-logo.png',
-    desc: 'Site institucional da Escola Simonian de Música — cursos, professores, agenda e matrícula online.',
-    href: 'https://escolasimonian.com.br',
+    name: 'Clinup',
+    tipo: 'sistema',
+    tag: 'saúde · gestão',
+    domain: 'clinup',
+    logo: '/images/projects/clinup-logo.svg',
+    desc: 'Plataforma de gestão para clínicas de saúde — agendamento, prontuário e financeiro integrados.',
+    href: 'https://clinup.damadigitalcriativa.com.br',
   },
   {
     name: 'Instituto Dr. Higor Contel',
+    tipo: 'site',
     tag: 'saúde · nutrologia',
     domain: 'drhigorcontel.com.br',
     logo: '/images/projects/higor-contel-logo.png',
@@ -68,12 +56,22 @@ export const projects: Project[] = [
     href: 'https://www.drhigorcontel.com.br',
   },
   {
-    name: 'danielsimonian.dev',
-    tag: 'portfólio · desenvolvedor',
-    domain: 'danielsimonian.dev',
-    logo: '/images/projects/danielsimonian-dev-logo.svg',
-    desc: 'Portfólio bilíngue de Daniel Simonian — cases, apps e sistemas sob medida para pequenos e médios negócios.',
-    href: 'https://www.danielsimonian.dev',
+    name: 'Escola Simonian de Música',
+    tipo: 'site',
+    tag: 'site institucional · música',
+    domain: 'escolasimonian.com.br',
+    logo: '/images/projects/simonian-logo.png',
+    desc: 'Site institucional da Escola Simonian de Música — cursos, professores, agenda e matrícula online.',
+    href: 'https://escolasimonian.com.br',
+  },
+  {
+    name: 'Maxwell Rodrigues',
+    tipo: 'site',
+    tag: 'site pessoal · apresentador',
+    domain: 'maxwellrodrigues.com',
+    logo: '/images/projects/maxwell-logo.png',
+    desc: 'Site do apresentador do PORTO 360 (TV Globo) — identidade visual, palestras e contato.',
+    href: 'https://maxwellrodrigues.com',
   },
 ];
 
@@ -161,6 +159,7 @@ export const members: Member[] = team.map((m) => ({
   bio: m.description,
   photo: m.name.startsWith('Marcella') ? '/images/marcella.png' : '/images/daniel.png',
   coord: m.name.startsWith('Marcella') ? 'FILMMAKER · DIREÇÃO' : 'ÁUDIO · CÓDIGO',
+  link: m.name.startsWith('Daniel') ? { label: 'danielsimonian.dev', href: 'https://www.danielsimonian.dev' } : undefined,
 }));
 
 export const partners: Partner[] = clients.map((c) => ({ name: c.name, logo: c.logo }));
