@@ -27,12 +27,13 @@ The app is deployed on Vercel. Backend is 100% serverless: Supabase (PostgreSQL 
 
 **Branch ativa:** `main` (produção) — domínio oficial: https://www.damadigitalcriativa.com.br
 
-**Atualizado em 10/12/2026** (detalhes em `STATUS.md`):
+**Atualizado em 11/12/2026** (detalhes em `STATUS.md`):
 - **Admin novo `/painel`** no ar (PRs #1–#8, #15): Início, Clientes (lista + página por cliente), Agenda, Financeiro, Orçamentos (gerador v2), Catálogo, ⌘K. o `/admin` antigo foi apagado — os endereços antigos redirecionam para o painel (`next.config.ts`)
 - **Segurança** (PRs #2, #7): RLS só para `public.equipe`; portal e orçamento público via funções SECURITY DEFINER; senha do portal com hash bcrypt
 - **Site público no Design System v2** (PRs #9, #10): Home, `/tech`, `/sports`, `/sports/[slug]`, `/studio`, `/studio/artistas`. `/labs` (índice) também; Poker Pay e Fidelidade mantêm a interface própria
 - **Lado do cliente no DS v2** (PRs #16, #18, #19): portal `/cliente/[slug]` (RPC `portal_painel`; o cliente não vê o total já pago) e proposta pública `/orcamento/[slug]` (tema claro, PDF pela impressão)
 - **DAMA Apps** (PR #21): no `/tech` a seção Labs virou DAMA Apps; índice `/tech/app` e LPs `/tech/app/mypokerclub` e `/tech/app/mybabymonitor`, cópias das LPs dos projetos `poker-pay` e `baby-monitor` (visual próprio, estilos escopados). `/labs` segue no ar
+- **Projetos da DAMA Tech** (PR #23): em `/tech` divididos em Sistemas e Sites pelo campo `tipo` de cada projeto em `lib/site-data.ts`. O danielsimonian.dev (portfólio pessoal) não entra como projeto — fica como link no card do Daniel na Home
 - **Design System v2** em `/designsystem` e `/designsystem/admin` (catálogo; `noindex`). Linguagem "manual de campo": base monocromática, hairlines, cantos marcados, anotações em Geist Mono, acento só por divisão
 - Tokens escopados em `.ds` (`styles/dama-ds.css`); tema via `data-theme`, acento via `data-divisao` (num elemento **dentro** do `.ds`). Estilos globais do DS ficam em `@layer base` para os utilitários vencerem
 - Prompt de origem em `Design System/PROMPT DAMA.md` (pasta fora do git)
