@@ -1,6 +1,6 @@
 # STATUS.md — DAMA Digital
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 
 ---
 
@@ -10,7 +10,17 @@ Tudo no Design System v2 e em produção: `/painel`, site público, portal do cl
 
 ---
 
-## Last Session Summary (10/12/2026) — PR #21
+## Last Session Summary (11/12/2026) — PR #23
+
+- **Projetos da DAMA Tech** (`/tech`, seção 02) agora em dois grupos com rótulo e contagem: **Sistemas** (Ranking BT, PlayStock, Clinup) e **Sites** (Instituto Dr. Higor Contel, Escola Simonian de Música, Maxwell Rodrigues). Regra da ordem: o mais forte em cima, não o mais antigo. A lista do topo (`deploy --status`) segue a mesma ordem — **06 no ar**
+- **Novo projeto:** Instituto Dr. Higor Contel (drhigorcontel.com.br), logo = símbolo prata da identidade original (`public/images/projects/higor-contel-logo.png`)
+- Campo novo `tipo: 'sistema' | 'site'` em `Project` (`components/ds/cards.tsx`); a `/tech` monta os grupos por ele
+- **danielsimonian.dev fora dos projetos** (decisão do Daniel): é portfólio pessoal e a frente Soluções dele vende a mesma coisa que a DAMA Tech. Virou link `danielsimonian.dev ↗` no card do Daniel na Home (campo opcional `link` em `Member`, preenchido em `members` no `lib/site-data.ts`)
+- Lição: `/tech/app/mypokerclub` "sem estilo" em local era o `next dev` iniciado antes do `styles/mypokerclub.css` existir — reiniciar resolveu. Produção estava certa
+
+---
+
+## Session Summary (10/12/2026) — PR #21
 
 - **DAMA Apps** no `/tech`: a seção 04 deixou de ser "DAMA Labs" e mostra os apps próprios — MyPokerClub e MyBabyMonitor (ícone, descrição, "Em teste", plataformas). Dados em `techApps` (`lib/site-data.ts`), cartão `AppCard` em `components/ds/cards.tsx`, ícones em `public/apps/`
 - **`/tech/app`**: índice dos apps no DS v2
