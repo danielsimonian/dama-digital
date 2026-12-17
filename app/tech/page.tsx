@@ -118,7 +118,7 @@ export default function DamaTechPage() {
         bottom="nossos produtos, do zero à loja"
         aside={<ArrowLink href="/tech/app">Ver todos os apps</ArrowLink>}
       >
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
           {techApps.map((a, i) => (
             <AppCard key={a.slug} app={a} index={i} />
           ))}

@@ -300,6 +300,7 @@ export const techServices = [
 export const techApps = [
   { slug: 'mypokerclub', name: 'MyPokerClub', tag: 'poker · clubes · ranking', desc: 'O clube de poker no celular: cash game e torneios com fichas, rebuys e premiação ao vivo, acerto de contas com Pix e ranking do grupo.', icon: '/apps/mypokerclub.png', platforms: 'iOS · Android · Web' },
   { slug: 'mybabymonitor', name: 'MyBabyMonitor', tag: 'babá eletrônica · áudio e vídeo', desc: 'Dois celulares viram babá eletrônica: um fica no quarto e transmite, o outro fica com os pais. Áudio e vídeo direto pelo Wi-Fi, com alerta de choro.', icon: '/apps/mybabymonitor.png', platforms: 'iOS · Android · Web' },
+  { slug: 'myimpostor', name: 'MyImpostor', tag: 'jogo de festa · 3 a 15 pessoas', desc: 'Jogo de festa num celular só: todo mundo vê a mesma palavra, menos o impostor, que precisa disfarçar. De 3 a 15 pessoas, com voto, placar e uma dica para cada palavra.', icon: '/apps/myimpostor.png', platforms: 'iOS · Android · Web' },
 ];
 
 export const techLabs = [
