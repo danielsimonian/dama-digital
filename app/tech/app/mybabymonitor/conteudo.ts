@@ -1,4 +1,4 @@
-// Marcação da LP do MyBabyMonitor (baby-monitor, branch landing-page: landing/index.html), sem o <head> e o script.
+// Marcação da LP do MyBabyMonitor (repo mybabymonitor: landing/index.html), sem o <head> e o script.
 // As estrelas do céu já vêm calculadas (mesmo gerador do original).
 export const MBM_HTML = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,7 +34,7 @@ export const MBM_HTML = `
   <div class="wrap">
     <a class="brand" href="#topo"><svg viewBox="0 0 200 130" aria-hidden="true"><use href="#smile"/></svg>MyBabyMonitor</a>
     <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#privacidade">Privacidade</a><a href="#duvidas">Dúvidas</a></div>
-    <a class="btn primary" href="https://baba-eletronica-nine.vercel.app">Abrir o app</a>
+    <a class="btn primary" href="https://mybabymonitor.vercel.app">Abrir o app</a>
   </div>
 </nav>
 
@@ -45,7 +45,7 @@ export const MBM_HTML = `
       <div>
         <p>Um celular fica no quarto do bebê e transmite som e imagem. O seu recebe na hora, direto pelo Wi-Fi de casa, e toca um alarme se ele chorar.</p>
         <div class="cta">
-          <a class="btn primary" href="https://baba-eletronica-nine.vercel.app">Abrir o MyBabyMonitor</a>
+          <a class="btn primary" href="https://mybabymonitor.vercel.app">Abrir o MyBabyMonitor</a>
           <a class="btn ghost" href="#como">Como funciona</a>
         </div>
       </div>
@@ -227,7 +227,7 @@ export const MBM_HTML = `
     <svg viewBox="0 0 200 130" aria-hidden="true"><use href="#sleep"/></svg>
     <h2>Boa noite para os dois.</h2>
     <p>Pegue o celular que está parado na gaveta e abra o MyBabyMonitor nos dois aparelhos.</p>
-    <a class="btn primary" href="https://baba-eletronica-nine.vercel.app">Abrir o MyBabyMonitor</a>
+    <a class="btn primary" href="https://mybabymonitor.vercel.app">Abrir o MyBabyMonitor</a>
   </div>
 </section>
 
