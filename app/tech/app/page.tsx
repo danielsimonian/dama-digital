@@ -9,7 +9,7 @@ import { techApps } from '@/lib/site-data';
 
 export const metadata: Metadata = {
   title: 'DAMA Apps — DAMA Tech',
-  description: 'Os apps que a DAMA Tech está construindo: MyPokerClub e MyBabyMonitor.',
+  description: 'Os apps que a DAMA Tech está construindo: MyPokerClub, MyBabyMonitor e MyImpostor.',
 };
 
 export default function AppsPage() {
@@ -34,7 +34,7 @@ export default function AppsPage() {
 
       <section className="border-b border-ds-line">
         <div className="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8">
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
             {techApps.map((a, i) => (
               <AppCard key={a.slug} app={a} index={i} />
             ))}

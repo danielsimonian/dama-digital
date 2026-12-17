@@ -10,7 +10,15 @@ Tudo no Design System v2 e em produção: `/painel`, site público, portal do cl
 
 ---
 
-## Last Session Summary (11/12/2026) — PR #23
+## Last Session Summary (17/12/2026) — branch `feat/app-myimpostor`
+
+- **MyImpostor** é o terceiro app da DAMA Apps: cartão em `techApps`, ícone em `public/apps/` e LP em `/tech/app/myimpostor`, com o visual do jogo (tudo em `.mimp`) e uma carta que a pessoa segura para ver a palavra
+- A LP é **cópia** da que está em `danielsimonian-dev` (`components/apps/myimpostor` e `content/apps/myimpostor.ts`), só em pt: mudou num, mudar no outro
+- As grades de apps em `/tech` e `/tech/app` passaram a três colunas no computador
+
+---
+
+## Session Summary (11/12/2026) — PR #23
 
 - **Projetos da DAMA Tech** (`/tech`, seção 02) agora em dois grupos com rótulo e contagem: **Sistemas** (Ranking BT, PlayStock, Clinup) e **Sites** (Instituto Dr. Higor Contel, Escola Simonian de Música, Maxwell Rodrigues). Regra da ordem: o mais forte em cima, não o mais antigo. A lista do topo (`deploy --status`) segue a mesma ordem — **06 no ar**
 - **Novo projeto:** Instituto Dr. Higor Contel (drhigorcontel.com.br), logo = símbolo prata da identidade original (`public/images/projects/higor-contel-logo.png`)

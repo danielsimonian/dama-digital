@@ -1,0 +1,144 @@
+/* LP do MyImpostor. Tudo escopado em .mimp; cores e formas vêm do design system do app ("Blocos de cor"). */
+.mimp{color-scheme:dark;--mi-night:#121B2D;--mi-night-2:#1C2740;--mi-night-3:#283552;--mi-line:#283552;--mi-line-strong:#506087;--mi-muted:#B9C3DC;--mi-yellow:#FFD83D;--mi-violet:#7057CB;--mi-orchid:#E77CF5;--mi-sky:#74D6EE;--mi-raspberry:#F0537A;--mi-lime:#B4EB5A;--mi-forest:#1F3A1C;--mi-radius:clamp(28px,4vw,48px);--mi-gutter:max(clamp(20px,5vw,72px),env(safe-area-inset-left,0px));margin:0;background:var(--mi-night);color:#fff;font:400 17px/1.55 var(--font-mi-hanken),system-ui,sans-serif;overflow-x:clip}
+.mimp *{box-sizing:border-box;min-width:0}
+.mimp [id]{scroll-margin-top:88px}
+.mimp h1,.mimp h2,.mimp h3{font-family:inherit;font-weight:600;margin:0;text-wrap:balance}
+.mimp h1{font-size:clamp(44px,7.4vw,104px);line-height:1;letter-spacing:-.035em}
+.mimp h2{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.03em}
+.mimp h3{font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.mimp em{font-family:var(--font-mi-gloock),Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.02em}
+.mimp p,.mimp ol,.mimp dl,.mimp dd{margin:0;padding:0}
+.mimp ol{list-style:none}
+.mimp .wrap{max-width:1240px;margin-inline:auto}
+.mimp .band{padding:clamp(72px,9vw,136px) var(--mi-gutter)}
+.mimp .muted{color:var(--mi-muted)}
+.mimp .lead{font-size:clamp(18px,1.5vw,21px);max-width:36em}
+.mimp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:99px;background:var(--mi-yellow);color:var(--mi-night);font:600 17px/1.1 var(--font-mi-hanken),system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.mimp .btn:active{transform:scale(.97)}
+.mimp .btn:disabled{background:var(--mi-night-3);color:#9AA7C7;cursor:default;transform:none}
+.mimp .btn.ink{background:var(--mi-night);color:var(--mi-yellow)}
+.mimp .btn.line{background:transparent;color:var(--mi-night);box-shadow:inset 0 0 0 1.5px currentColor}
+.mimp :is(a,button,summary):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mimp .yellow :is(a,button):focus-visible{outline-color:var(--mi-night)}
+
+.mimp nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--mi-night) 92%,transparent);backdrop-filter:blur(10px)}
+.mimp nav .wrap{display:flex;align-items:center;gap:24px;max-width:none;padding:12px var(--mi-gutter)}
+.mimp .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;font-weight:600;font-size:19px;text-decoration:none}
+.mimp .brand img{width:36px;height:36px;border-radius:22%}
+.mimp nav .links{display:flex;gap:24px}
+.mimp nav .links a{color:var(--mi-muted);font-weight:500;font-size:16px;text-decoration:none;padding-block:10px}
+.mimp nav .links a:hover{color:#fff}
+.mimp nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+.mimp .lang{display:inline-flex;border-radius:99px;background:var(--mi-night-2)}
+.mimp .lang button{min-width:44px;min-height:40px;border:0;border-radius:99px;background:none;color:var(--mi-muted);font:600 14px/1 var(--font-mi-hanken),sans-serif;cursor:pointer}
+.mimp .lang button[aria-checked=true]{background:var(--mi-night-3);color:#fff}
+
+/* blocos */
+.mimp .block{margin-inline:8px;border-radius:var(--mi-radius);overflow:hidden}
+.mimp .yellow{background:var(--mi-yellow);color:var(--mi-night)}
+.mimp .hero{padding:clamp(32px,5vw,72px) calc(var(--mi-gutter) - 8px) 0}
+.mimp .hero .sub{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:24px 64px;align-items:end;margin-top:clamp(20px,2.6vw,36px)}
+.mimp .cta{display:flex;flex-wrap:wrap;gap:12px}
+.mimp .note{margin-top:12px;font-size:15px}
+
+/* cabecinhas: cada par de olhos com o próprio ritmo */
+.mimp .head{display:block;overflow:visible}
+.mimp .crowd{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(32px,4vw,56px)}
+.mimp .crowd .head{flex:0 1 190px;width:0;margin-inline:-.7%;margin-bottom:-1px}
+.mimp .crowd .head:nth-child(3n+2){flex-basis:212px}
+.mimp .pupil{animation:mi-look-a var(--t,7s) var(--d,0s) infinite cubic-bezier(.77,0,.175,1)}
+.mimp .head[data-look=b] .pupil{animation-name:mi-look-b}
+.mimp .head[data-look=c] .pupil{animation-name:mi-look-c}
+.mimp .eye{transform-box:fill-box;transform-origin:50% 70%;animation:mi-blink var(--b,4.6s) var(--d,0s) infinite linear}
+@keyframes mi-look-a{0%,18%{transform:none}21%,38%{transform:translateX(4.5px)}41%,63%{transform:none}66%,82%{transform:translateX(-4.5px)}85%,100%{transform:none}}
+@keyframes mi-look-b{0%,26%{transform:translateX(-4.5px)}29%,44%{transform:translate(2.6px,-5.5px)}47%,74%{transform:none}77%,94%{transform:translateX(4.5px)}97%,100%{transform:translateX(-4.5px)}}
+@keyframes mi-look-c{0%,32%{transform:none}35%,52%{transform:translate(-2.4px,5px)}55%,68%{transform:translateX(-4.5px)}71%,100%{transform:none}}
+@keyframes mi-blink{0%,94%{transform:none}96%,97%{transform:scaleY(.06)}100%{transform:none}}
+
+/* experimente */
+.mimp .try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px clamp(48px,9vw,140px);align-items:center}
+.mimp .try .lead{margin-top:20px}
+.mimp .phone{display:flex;flex-direction:column;gap:16px;height:640px;padding:28px 16px 16px;border-radius:44px;background:var(--mi-night-2)}
+.mimp .phone .turn{padding-inline:8px;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.mimp .phone .only{padding-inline:8px;margin-top:-8px;font-size:16px}
+.mimp .card{position:relative;flex:1;display:grid;place-content:center;gap:6px;width:100%;padding:24px;border:0;border-radius:32px;overflow:hidden;background:var(--mi-violet);color:#fff;font:500 17px/1.35 var(--font-mi-hanken),sans-serif;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mimp .card[data-open=true]{background:var(--mi-yellow);color:var(--mi-night)}
+.mimp .card b{display:block;font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.mimp .card .hold{position:absolute;inset:17% 16px auto;font-size:28px;font-weight:600;letter-spacing:-.01em}
+.mimp .card .head{position:absolute;left:50%;bottom:-1px;width:min(56%,200px);transform:translateX(-50%)}
+
+/* a rodada */
+.mimp .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(32px,4vw,56px)}
+.mimp .step{display:flex;flex-direction:column;min-height:440px;padding:28px 24px 0;border-radius:32px;overflow:hidden;color:var(--mi-night)}
+.mimp .step .n{font-size:20px;font-weight:600}
+.mimp .step h3{margin-top:12px;font-size:28px;letter-spacing:-.02em}
+.mimp .step p{margin-top:10px}
+.mimp .step .art{display:flex;justify-content:center;align-items:flex-end;margin-top:auto;padding-top:28px}
+.mimp .s1{background:var(--mi-violet);color:#fff}
+.mimp .s2{background:var(--mi-sky)}
+.mimp .s3{background:var(--mi-raspberry)}
+.mimp .s4{background:var(--mi-orchid)}
+.mimp .s1 .head,.mimp .s4 .head{width:min(62%,180px)}
+.mimp .s3 .head{width:34%;margin-inline:-1%}
+.mimp .clock{width:min(70%,190px);margin-bottom:28px}
+.mimp .clock text{font:600 44px var(--font-mi-hanken),sans-serif;letter-spacing:-.03em;fill:#fff}
+
+/* pontos */
+.mimp .score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(40px,7vw,112px);align-items:center}
+.mimp .score .lead{margin-top:20px}
+.mimp table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.6vw,21px)}
+.mimp th{font-weight:500;text-align:left}
+.mimp thead th{padding-bottom:12px;color:var(--mi-muted);font-size:16px}
+.mimp tbody :is(th,td){padding-block:14px;border-top:1px solid var(--mi-line)}
+.mimp :is(thead th:not(:first-child),td){width:6.5em;text-align:center}
+.mimp .pt{display:inline-block;min-width:60px;padding:6px 14px;border-radius:99px;font-weight:600}
+.mimp .pt.i{background:var(--mi-orchid);color:var(--mi-night)}
+.mimp .pt.o{background:var(--mi-lime);color:var(--mi-forest)}
+.mimp .zero{color:#9AA7C7}
+
+/* recursos, instalar, dúvidas */
+.mimp .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,7vw,112px);margin-top:clamp(28px,4vw,52px)}
+.mimp .feats>div{padding:26px 0 30px;border-top:1px solid var(--mi-line)}
+.mimp .feats dt{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.mimp .feats dd{margin-top:6px;color:var(--mi-muted);max-width:34em}
+.mimp .install{background:var(--mi-sky);color:var(--mi-night);padding:clamp(48px,6vw,96px) calc(var(--mi-gutter) - 8px)}
+.mimp .install .grid{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:40px clamp(32px,5vw,72px)}
+.mimp .install .lead{margin-top:16px;font-size:18px}
+.mimp .install li{display:grid;grid-template-columns:1.4em 1fr;padding-top:14px}
+.mimp .install li span{font-weight:600}
+.mimp .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px clamp(40px,7vw,112px)}
+.mimp details{border-top:1px solid var(--mi-line)}
+.mimp details:last-child{border-bottom:1px solid var(--mi-line)}
+.mimp summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding-block:16px;font-size:19px;font-weight:600;cursor:pointer;list-style:none}
+.mimp summary::-webkit-details-marker{display:none}
+.mimp summary svg{width:22px;flex:none;stroke:var(--mi-yellow);stroke-width:2.6;stroke-linecap:round;fill:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.mimp details[open] summary svg{transform:rotate(45deg)}
+.mimp details p{padding-bottom:24px;color:var(--mi-muted);max-width:40em}
+
+.mimp .end{display:grid;justify-items:center;gap:24px;padding:clamp(56px,7vw,104px) 24px 0;text-align:center}
+.mimp .end .head{width:min(60vw,250px);margin-top:16px}
+.mimp footer{padding:28px var(--mi-gutter) 36px;color:var(--mi-muted);font-size:15px}
+.mimp footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.mimp footer a{color:inherit;text-underline-offset:4px}
+.mimp footer a:hover{color:#fff}
+
+@media(max-width:1000px){
+.mimp .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mimp .install .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mimp .install .grid>:first-child{grid-column:1/-1}
+}
+@media(max-width:860px){
+.mimp nav .links{display:none}
+.mimp .hero .sub,.mimp .try,.mimp .score,.mimp .faq{grid-template-columns:minmax(0,1fr)}
+.mimp .phone{width:100%;max-width:400px;margin-inline:auto}
+.mimp .crowd .head:nth-child(n+6){display:none}
+.mimp .crowd .head{margin-inline:-1.2%}
+}
+@media(max-width:600px){
+.mimp nav .wrap{gap:12px}
+.mimp .steps,.mimp .feats,.mimp .install .grid{grid-template-columns:minmax(0,1fr)}
+.mimp .step{min-height:380px}
+.mimp :is(thead th:not(:first-child),td){width:5.2em}
+}
+@media(max-width:400px){.mimp nav:has(.lang) .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){.mimp .pupil,.mimp .eye{animation:none}.mimp .btn,.mimp summary svg{transition:none}}
