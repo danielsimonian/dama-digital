@@ -1,5 +1,5 @@
 // Endereços do produto. Trocar APP_URL quando app.mypokerclub.app estiver ligado.
-export const APP_URL = "https://pokerclub-app.vercel.app";
+export const APP_URL = "https://mypokerclub.vercel.app";
 export const CONTATO = "contato@mypokerclub.app";
 export const BASE = "/tech/app/mypokerclub";
 export const DAMA_URL = "/tech/app";
