@@ -7,7 +7,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_CONTATO = process.env.RESEND_FROM_CONTATO
   ?? 'DAMA Digital <contato@damadigitalcriativa.com.br>';
-const TO_INTERNO = (process.env.RESEND_TO_INTERNO ?? 'damadigitalcriativa@gmail.com')
+const TO_INTERNO = (process.env.RESEND_TO_INTERNO ?? 'contato@damadigitalcriativa.com.br')
   .split(',')
   .map((e) => e.trim())
   .filter(Boolean);
