@@ -55,7 +55,7 @@ The app is deployed on Vercel. Backend is 100% serverless: Supabase (PostgreSQL 
 | Database | Supabase (PostgreSQL) |
 | Auth | Supabase Auth (email/password) |
 | Real-time cache | Upstash Redis (REST) |
-| Email | Resend API |
+| Email | Resend API (envio do formulário do site) + Hostinger Business Email (caixa `contato@`) |
 | PDF | jsPDF + html2canvas |
 | QR Codes | qrcode.react |
 | Analytics | Vercel Analytics + Speed Insights |
@@ -139,6 +139,9 @@ app/
 - **Git remote:** GitHub `danielsimonian/dama-digital` (Vercel cria preview por PR)
 - **Branch:** `main`
 - **MCP:** Supabase MCP configurado em `.mcp.json` (gitignored) com personal access token — disponível neste projeto ao reiniciar o Claude Code
+- **MCPs da Hostinger** (config local do Claude Code em `~/.claude.json`, fora do repo; MCP novo só carrega ao reiniciar):
+  - `hostinger` — `https://mcp.hostinger.com`, login OAuth. Domínio, DNS, hospedagem e configuração de e-mail (caixas, apelidos, encaminhamentos). **Não lê nem manda mensagens**
+  - `hostinger-mail` — `https://mcp.mail.hostinger.com/mcp`, token da Agentic Mail (hPanel → Agentic Mail → API access) com acesso só à caixa `contato@`. Lê, busca e manda e-mails. Começar por `account_current` (dá o `mailboxResourceId`); pasta de entrada `INBOX`. Token vazado → revogar no hPanel e trocar com `claude mcp remove hostinger-mail -s local` + `claude mcp add`
 
 ### Key files to know
 
@@ -160,12 +163,21 @@ app/
 
 ---
 
+## E-mail
+
+- **Caixa oficial:** `contato@damadigitalcriativa.com.br` — Hostinger Business Email (plano Starter, 1 caixa), ativo desde 20/12/2026, vence em 20/12/2027. IMAP `imap.hostinger.com:993` (SSL), SMTP `smtp.hostinger.com:465` (SSL), usuário = e-mail completo. Configurada no app Mail do iPhone
+- **Formulário do site** (`/api/send`): continua enviando pelo Resend, remetente `contato@`. O aviso interno vai para `contato@` (padrão no código desde a PR #28; a env `RESEND_TO_INTERNO`, se existir na Vercel, tem prioridade). Testado em produção em 20/12/2026: aviso interno e confirmação ao lead chegaram na caixa da Hostinger
+- **DNS:** manter os registros do Resend (`resend._domainkey` e os do subdomínio `send`) — são eles que deixam o Resend mandar em nome do `contato@`. Não conflitam com os MX/SPF da Hostinger
+- **"Tem e-mail novo?"** → ler a caixa pelo MCP `hostinger-mail` (só leitura). Enviar e-mail (`send_email`) ou apagar mensagens só com confirmação do Daniel
+
+---
+
 ## Next Steps
 
 Likely priorities:
 
 1. **Orçamentos com pacotes** — o gerador v2 não monta pacotes; se voltar a usar esse formato, trazer para o editor do `/painel` (os 2 antigos foram marcados como expirados em 21/10/2026)
-2. **Testar o Resend** — `RESEND_API_KEY` já está na Vercel; falta um envio real pelo briefing para confirmar o remetente
+2. ~~Testar o Resend~~ — feito em 20/12/2026 (ver seção E-mail)
 3. **Catálogo de preços** do `/painel` ainda vazio (o `/designsystem` mostra "valor de exemplo")
 4. **Vídeos reais** — Home e divisões novas já não usam os placeholders
 5. **PDF da proposta** — a página pública já imprime em tema claro; conferir o resultado do "Baixar PDF" em papel A4
