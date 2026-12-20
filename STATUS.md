@@ -1,16 +1,27 @@
 # STATUS.md — DAMA Digital
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-20
 
 ---
 
 ## Active Focus
 
-Tudo no Design System v2 e em produção: `/painel`, site público, portal do cliente e proposta pública. Próximos: catálogo de preços, teste real do formulário, conferências no celular.
+Tudo no Design System v2 e em produção: `/painel`, site público, portal do cliente e proposta pública. E-mail oficial `contato@` na Hostinger desde 20/12/2026. Próximos: catálogo de preços, conferências no celular.
 
 ---
 
-## Last Session Summary (17/12/2026) — branch `feat/app-myimpostor`
+## Last Session Summary (20/12/2026) — PRs #28–#30 — e-mail na Hostinger
+
+- **Caixa nova:** `contato@damadigitalcriativa.com.br` na Hostinger (Business Email Starter, vence 20/12/2027), configurada no webmail e no app Mail do iPhone (IMAP `imap.hostinger.com:993`, SMTP `smtp.hostinger.com:465`, SSL)
+- **Formulário do site** continua pelo Resend; o aviso interno agora vai para o `contato@` (#28). Testado em local e em produção: aviso e confirmação chegaram na caixa. Registros de DNS do Resend ficam (são o que permite o envio em nome do `contato@`)
+- **MCPs da Hostinger** no Claude Code (config local, fora do repo): `hostinger` (OAuth — conta, DNS, hospedagem; não lê e-mail) e `hostinger-mail` (token da Agentic Mail — lê, busca, move e manda). Documentado no `CLAUDE.md` (#29)
+- **Assinaturas de e-mail** (Daniel e Marcella) no estilo do DS: logo como imagem única `public/images/assinatura-logo.png` (#30 — não mover/apagar, as assinaturas apontam para ela), nome e contatos sem cor fixa (seguem o modo claro/escuro), secundários em `#807E7B`. No webmail colada pelo modo código-fonte; no iPhone copiada de um e-mail + "Desfazer Alteração de Atributos". Nome de remetente "DAMA Digital" ajustado no webmail
+- Testes de e-mail apagados da caixa. Logo ao lado do remetente (BIMI) descartado: exige DMARC `quarantine`/`reject`, marca registrada e certificado VMC pago
+- Lições: copiar HTML do Chrome põe `color: rgb(0,0,0)` na raiz e quebra o modo escuro (colar no modo código); editor do webmail descarta `align`/`valign` de célula (usar imagem pronta); variável `RESEND_TO_INTERNO` na Vercel vale mais que o padrão do código
+
+---
+
+## Session Summary (17/12/2026) — branch `feat/app-myimpostor`
 
 - **MyImpostor** é o terceiro app da DAMA Apps: cartão em `techApps`, ícone em `public/apps/` e LP em `/tech/app/myimpostor`, com o visual do jogo (tudo em `.mimp`) e uma carta que a pessoa segura para ver a palavra
 - A LP é **cópia** da que está em `danielsimonian-dev` (`components/apps/myimpostor` e `content/apps/myimpostor.ts`), só em pt: mudou num, mudar no outro
@@ -101,7 +112,6 @@ Commits em `main`: `ec3af0a` (design system do site) + `ec38115` (design system 
 
 ## Pendências
 
-- **Resend:** `RESEND_API_KEY` já está na Vercel (conferido em 21/10/2026 sem enviar e-mail); falta só um envio de teste real pelo site para confirmar o domínio remetente
 - **Catálogo de preços** do `/painel` vazio — o `/designsystem` mostra os cards de serviço como "valor de exemplo"
 - **Orçamentos com pacotes:** o gerador v2 não monta pacotes (trazer se voltar a usar)
 - Vídeos reais (`tech-placeholder.mp4`, `studio-placeholder.mp4` não são mais usados nas páginas novas)
